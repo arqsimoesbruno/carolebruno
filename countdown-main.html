@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ir ver meu amor minha vida! – 22/12/2025</title>
+  <meta name="description" content="Contagem regressiva em tempo real para 22/12/2025 no fuso de São Paulo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121735;
+      --text: #e7ecff;
+      --muted: #9fb0ff;
+      --accent: #6aa0ff;
+      --ring: #92b7ff44;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 50% -10%, #f50606 0%, var(--bg) 60%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      line-height: 1.4;
+    }
+    .wrap {
+      width: min(920px, 92vw);
+      text-align: center;
+      padding: 32px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 18px);
+      margin-bottom: 28px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .tile {
+      background: linear-gradient(180deg, #192154, var(--card));
+      border: 1px solid #2a3572;
+      border-radius: 18px;
+      padding: 20px 16px;
+      position: relative;
+      box-shadow: 0 10px 30px #00000055, inset 0 0 0 1px #ffffff0d;
+    }
+    .tile:focus-within { outline: 2px solid var(--ring); }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .label {
+      margin-top: 6px;
+      font-size: clamp(12px, 2vw, 14px);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+    .footer {
+      margin-top: 26px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a2558;
+      border: 1px solid #2a3572;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin: 0 auto 22px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 20px var(--accent); }
+    .date { color: #d8e2ff; font-weight: 600; }
+    .done {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 700;
+      color: #c8f7c5;
+      display: none;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .board { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <div class="chip" aria-live="polite" aria-atomic="true">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="tz"></span>
+    </div>
+
+    <h1>Contagem regressiva</h1>
+    <p class="subtitle">Até <span class="date">22/12/2025 06:00</span> (São Paulo)</p>
+
+    <section class="board" aria-label="Tempo restante">
+      <div class="tile"><div id="d" class="num">0</div><div class="label">dias</div></div>
+      <div class="tile"><div id="h" class="num">0</div><div class="label">horas</div></div>
+      <div class="tile"><div id="m" class="num">0</div><div class="label">minutos</div></div>
+      <div class="tile"><div id="s" class="num">0</div><div class="label">segundos</div></div>
+    </section>
+
+    <p id="done" class="done" role="status">Chegou o dia! 🎉</p>
+
+    <p class="footer">Fuso alvo: America/Sao_Paulo • Atualiza a cada segundo</p>
+  </main>
+
+  <script>
+    // Data-alvo: 22/12/2025 00:00 no fuso de São Paulo (UTC-03:00)
+    const target = new Date('2025-12-22T00:00:00-03:00').getTime();
+
+    const d = document.getElementById('d');
+    const h = document.getElementById('h');
+    const m = document.getElementById('m');
+    const s = document.getElementById('s');
+    const done = document.getElementById('done');
+
+    // Exibe o fuso horário atual do visitante e a diferença para o alvo
+    (function setTZ() {
+      try {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat('pt-BR', { timeZoneName: 'shortGeneric' });
+        const parts = fmt.formatToParts(now);
+        const tzName = parts.find(p => p.type === 'timeZoneName')?.value || 'seu fuso';
+        const here = new Date().toLocaleString('pt-BR');
+        document.getElementById('tz').textContent = `Seu horário: ${here} (${tzName})`;
+      } catch (e) {
+        document.getElementById('tz').textContent = 'Horário local detectado';
+      }
+    })();
+
+    function tick() {
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+
+      const sec = 1000;
+      const min = 60 * sec;
+      const hour = 60 * min;
+      const day = 24 * hour;
+
+      const days = Math.floor(diff / day); diff %= day;
+      const hours = Math.floor(diff / hour); diff %= hour;
+      const minutes = Math.floor(diff / min); diff %= min;
+      const seconds = Math.floor(diff / sec);
+
+      d.textContent = String(days);
+      h.textContent = String(hours).padStart(2, '0');
+      m.textContent = String(minutes).padStart(2, '0');
+      s.textContent = String(seconds).padStart(2, '0');
+
+      if (target - now <= 0) {
+        done.style.display = 'block';
+      }
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
